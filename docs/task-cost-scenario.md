@@ -1,3 +1,7 @@
+# Restored effort-curve diagram — 13 December 2026
+
+The restored 12 December 13:34 UTC diagram has 38 AA effort observations and the Eurobotics logo. The x-axis is AA's weighted reference-provider cost per task, not OpenRouter. Its legend separately shows partial OpenRouter input/output scenarios using 50% assumed cache reads. Missing cache writes, tools, tiers, fallback and unverified effort token counts prevent full OpenRouter task-cost curves. Source data: [AA observations](../data/aa_task_reference_eurobotics_261212_1334.csv) and [OpenRouter scenarios](../data/openrouter_scenarios_eurobotics_261212_1334.csv).
+
 # Task-cost scenario: Artificial Analysis × OpenRouter
 
 **Snapshot: 12 December 2026; rendered 13 December 2026 UTC.** This is an illustrative, partial cost per weighted average benchmark task, not a quote, invoice or full benchmark-run cost.
