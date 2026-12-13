@@ -41,7 +41,11 @@ Add to the plotted model list from v1.3 onward:
 
 Consider the existing model set and newer releases, including GLM, DeepSeek, GPT, Gemini, Claude, Mistral, Kimi, Qwen, Llama and Phi. The owner requested removal of GPT-5.6 from the current chart. Plot a model only when the requirements in section 4 can be met; retain earlier snapshots as historical.
 
-## 4. Proposed token-price methodology
+## 4. Current task-cost scenario and historical token-price methodology
+
+The owner has approved the partial task-cost scenario documented in [docs/task-cost-scenario.md](docs/task-cost-scenario.md). Its x-axis uses AA's published weighted token quantities and non-promotional OpenRouter prices, with an explicitly assumed 50% cache-read rate. Omit points without verified token quantities, disclose missing cache-write, tool, tier and fallback costs, and never describe the scenario as a complete invoice. Retain the token-price comparison as a historical snapshot.
+
+The following rules describe the preceding token-price diagram:
 
 - Y-axis: one documented version of the Artificial Analysis Intelligence Index, with source and model/effort recorded. Do not mix benchmark versions or historical Coding Agent Index values.
 - X-axis: USD per million **output** tokens, on a clearly labeled logarithmic scale. This is a tariff, not a cost per task, dollar value per unit of intelligence, or a bill. Display a prominent warning that different models and efforts use different token quantities.
