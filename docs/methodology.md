@@ -1,6 +1,9 @@
 # Eurobotics LLM comparison methodology
 
-## Current task-cost scenario — 13 December 2026
+The current restored diagram plots AA's weighted reference-provider costs and effort curves, with separate illustrative OpenRouter scenarios in the legend. See [task-cost methodology](task-cost-scenario.md).
+
+
+## Previous task-cost scenario — 13 December 2026
 
 The owner-approved [task-cost scenario](task-cost-scenario.md) combines the AA Intelligence Index with verified OpenRouter input, output and cache-read rates, assuming 50% cache reads. It is partial and does not restore the withdrawn full-suite cost method. Earlier sections below remain historical.
 
