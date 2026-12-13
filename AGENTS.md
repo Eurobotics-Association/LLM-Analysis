@@ -43,7 +43,7 @@ Consider the existing model set and newer releases, including GLM, DeepSeek, GPT
 
 ## 4. Current task-cost scenario and historical token-price methodology
 
-The owner has approved the partial task-cost scenario documented in [docs/task-cost-scenario.md](docs/task-cost-scenario.md). Its x-axis uses AA's published weighted token quantities and non-promotional OpenRouter prices, with an explicitly assumed 50% cache-read rate. Omit points without verified token quantities, disclose missing cache-write, tool, tier and fallback costs, and never describe the scenario as a complete invoice. Retain the token-price comparison as a historical snapshot.
+The owner requested restoration of the 12 December effort-curve chart. Its x-axis uses AA's reference-provider weighted task cost. Its legend separately displays partial OpenRouter scenarios with an explicitly assumed 50% cache-read rate. See [docs/task-cost-scenario.md](docs/task-cost-scenario.md). Omit points without verified token quantities, disclose missing cache-write, tool, tier and fallback costs, and never describe the scenario as a complete invoice. Retain the token-price comparison as a historical snapshot.
 
 The following rules describe the preceding token-price diagram:
 
