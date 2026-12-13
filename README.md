@@ -1,27 +1,21 @@
-# Eurobotics LLM Intelligence and Task-Cost Scenario
+# Eurobotics LLM Intelligence and Task-Cost Comparison
 
-This diagram compares Artificial Analysis Intelligence Index scores with an illustrative task-cost calculation using OpenRouter prices. Lower estimated cost is left; higher score is up. Shapes and colors distinguish models.
+This diagram compares Artificial Analysis Intelligence Index scores and its weighted average benchmark cost per task. Colors and shapes distinguish models; curves connect observed effort levels.
 
-![Artificial Analysis Intelligence Index versus partial OpenRouter task-cost scenario](analysis/task-cost-snapshot/task_cost_scenario_eurobotics_261213_1602.svg)
+![Artificial Analysis Intelligence Index and reference task costs by model and effort](charts/preview/restored_effort_chart_eurobotics_261213_1607.svg)
 
-**This is a partial scenario, not a bill or complete task cost.** It assumes 50% cache reads and excludes cache writes, tools, tier changes and fallback. The AA scores and OpenRouter prices were checked on 12 December 2026. Some effort levels are omitted because comparable token quantities were unavailable.
+**The horizontal axis uses Artificial Analysis reference-provider costs, not OpenRouter costs.** The legend separately shows an illustrative partial OpenRouter calculation at 50% assumed cache reads, where the necessary token quantities are available. These partial amounts exclude cache writes, tools, tiers and fallback. Scores and prices were observed on 12 December 2026.
 
-[Open the diagram](analysis/task-cost-snapshot/task_cost_scenario_eurobotics_261213_1602.svg) · [Scenario data](analysis/task-cost-snapshot/openrouter_scenarios_eurobotics_261213_1602.csv) · [Methodology](docs/task-cost-scenario.md) · [Suggest a correction](https://github.com/Eurobotics-Association/LLM-Analysis/issues)
+[Open the diagram](charts/preview/restored_effort_chart_eurobotics_261213_1607.svg) · [Scores and reference data](data/aa_task_reference_eurobotics_261212_1334.csv) · [OpenRouter scenario data](data/openrouter_scenarios_eurobotics_261212_1334.csv) · [Methodology](docs/task-cost-scenario.md) · [Suggest a correction](https://github.com/Eurobotics-Association/LLM-Analysis/issues)
 
-## How to read this diagram
+## How to read the diagram
 
-The x-axis combines the published weighted-average input and output token quantities with a selected non-promotional OpenRouter route. It does not show the actual cost for your own work. The y-axis shows Artificial Analysis Intelligence Index v5.0.2. Providers, quantizations and fallback behavior may differ between the benchmark and the selected route. We show only points with available token quantities; other effort levels are not inferred.
+The x-axis is AA's weighted average cost per benchmark task using its reference-provider pricing; it is not the price of an OpenRouter task or the total cost of the full benchmark. The y-axis is AA Intelligence Index v5.0.2. The legend's OpenRouter numbers are separate examples using 50% assumed cache reads and selected non-promotional OpenRouter routes. They are partial, not invoices. Models may use different numbers of tokens and routes may use different providers or quantizations.
 
-## Previous token-price diagram
+## Previous diagrams
 
-The [22 November output-token-price diagram](charts/preview/aa_v5_output_price_eurobotics_261121_2322.svg) and [its methodology](docs/token-price-methodology.md) are retained. The output-token price is a tariff per million tokens, not a task cost.
-
-## Previous task-cost diagram
-
-The [v1.8 snapshot](charts/latest/llm_cost_performance_latest_eurobotics_261030_1801.svg) and its [source data](data/eurobotics_v18_aa_v5_openrouter_nopromo_eurobotics_261030_1759.csv) are retained for transparency, but their task-cost positions were withdrawn. The existing legacy renderer uses that method and automated rendering remains suspended; the new diagram and prices are not refreshed automatically. See [issue #9](https://github.com/Eurobotics-Association/LLM-Analysis/issues/9) and the [historical methodology](docs/methodology.md).
+The [nine-point OpenRouter scenario](analysis/task-cost-snapshot/task_cost_scenario_eurobotics_261213_1602.svg) and [22 November output-token-price diagram](charts/preview/aa_v5_output_price_eurobotics_261121_2322.svg) are retained. The [withdrawn v1.8 full-benchmark chart](charts/latest/llm_cost_performance_latest_eurobotics_261030_1801.svg) is historical. Missing token quantities needed to fully reprice each effort through OpenRouter remain tracked in [issue #9](https://github.com/Eurobotics-Association/LLM-Analysis/issues/9).
 
 ## Why we changed the methodology
 
-The original chart estimated the cost of the full Artificial Analysis benchmark by multiplying its reported total by a ratio of 7:2:1 blended prices. Missing token categories and cache writes made that approximation unreliable, so it was withdrawn. The next chart compared scores against output-token rates alone.
-
-This scenario returns to an illustrative task-cost comparison: it combines AA's published token quantities with OpenRouter prices and a 50% cache-read assumption. It is not the former full-benchmark method, and missing token counts prevent us from drawing every effort curve. Cache-write and other excluded charges mean the numbers are partial. See the [methodology](docs/task-cost-scenario.md) and [issue #9](https://github.com/Eurobotics-Association/LLM-Analysis/issues/9).
+The original chart estimated the full AA evaluation cost through an assumed blended-price ratio. Missing measured token categories made that approximation unreliable. We then compared scores to output-token prices, but that did not show cost per task. This restored diagram shows AA's own reference task costs and measured effort curves; its separate OpenRouter examples use available token quantities and a 50% cache assumption. They do not establish full task costs through OpenRouter. See the [methodology](docs/task-cost-scenario.md).
