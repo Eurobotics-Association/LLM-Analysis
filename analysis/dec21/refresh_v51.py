@@ -4,6 +4,7 @@ import csv,json,math,sys
 from datetime import datetime,timezone
 from pathlib import Path
 from html import escape
+from decimal import Decimal, ROUND_HALF_UP
 D=Path(__file__).resolve().parent
 E=json.loads((D/'openrouter_endpoints_eurobotics_261221_1929.json').read_text())
 # AA provider pages, v5.1, 21 Dec 2026: score and weighted mean USD/task.
@@ -29,6 +30,9 @@ effort_map.update({'Claude Fable 5.2': ['Low', 'Medium', 'High', 'XHigh', 'Max']
 model_pages.update({'Claude Fable 5.2': 'claude-fable-5-2', 'Claude Opus 5.5': 'claude-opus-5-5', 'Claude Sonnet 5.5': 'claude-sonnet-5-5', 'Claude Haiku 5.5': 'claude-haiku-5-5'})
 providers.update({'Claude Fable 5.2': 'https://artificialanalysis.ai/providers/anthropic', 'Claude Opus 5.5': 'https://artificialanalysis.ai/providers/anthropic', 'Claude Sonnet 5.5': 'https://artificialanalysis.ai/providers/anthropic', 'Claude Haiku 5.5': 'https://artificialanalysis.ai/providers/anthropic'})
 tokens["Claude Haiku 5.5"]=(28e6,281000)
+# AA v5.1 headline Max weighted means. Fallback usage is aggregated.
+fallback_models={"Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5"}
+tokens.update({"Claude Fable 5.2": (53.2e6,333000), "Claude Opus 5.5": (29.4e6,202000), "Claude Sonnet 5.5": (60.9e6,347000)})
 def endpoint(slug,tag):
  matches=[e for e in E['models'][slug]['data']['endpoints'] if e['tag']==tag]
  if len(matches)!=1: raise ValueError(f'Route missing or ambiguous: {slug} {tag}')
@@ -48,7 +52,7 @@ for model,(slug,tag,items) in curves.items():
   rows.append({'model':model,'effort':effort,'aa_index_version':'5.1','aa_score':score,'aa_weighted_usd_per_task':cost,'aa_model_source':'https://artificialanalysis.ai/models/'+model_pages[model],'aa_cost_source':('https://artificialanalysis.ai/providers/openai' if model.startswith('GPT') else 'https://artificialanalysis.ai/providers/google' if model.startswith('Gemini') else providers[model]),'observed_paris_date':'2026-12-21','or_slug':slug,'or_endpoint':tag,'or_endpoint_name':e['name'],'or_quantization':e.get('quantization'),'or_service_tier':e.get('service_tier') or 'standard','or_input_per_m':float(p['prompt'])*1e6,'or_output_per_m':float(p['completion'])*1e6,'or_cache_read_per_m':float(p['input_cache_read'])*1e6,'or_cache_write_per_m': '' if p.get('input_cache_write') is None else float(p['input_cache_write'])*1e6,'or_discount':p.get('original_discount',p['discount']),'or_price_basis':'verified pre-promotion list' if 'original_discount' in p else 'undiscounted endpoint quote','or_pricing_overrides':json.dumps(p.get('overrides',[]),separators=(',',':')),'or_source':'https://openrouter.ai/api/v1/models/'+slug+'/endpoints','or_checked_utc':E.get('anthropic_checked_utc',E['checked_utc']) if model.startswith('Claude') else E['checked_utc']})
  if model in tokens:
   ti,to=tokens[model];inp=float(p['prompt']);cache=float(p['input_cache_read']);out=float(p['completion'])
-  scenario.append({'model':model,'effort':efforts[-1],'input_tokens_aa_per_weighted_task':ti,'output_tokens_aa_per_weighted_task':to,'aa_tokens_source':'https://artificialanalysis.ai/models/'+model_pages[model],'or_endpoint':tag,'estimated_component_50pct_read_hit_usd':ti*(.5*inp+.5*cache)+to*out,'estimated_component_0pct_read_hit_usd':ti*inp+to*out,'estimated_component_90pct_read_hit_usd':ti*(.1*inp+.9*cache)+to*out,'excludes':'cache writes, tools, fallback, context/time tier overrides; illustrative only'})
+  scenario.append({'model':model,'effort':efforts[-1],'input_tokens_aa_per_weighted_task':ti,'output_tokens_aa_per_weighted_task':to,'aa_tokens_source':'https://artificialanalysis.ai/models/'+model_pages[model],'or_endpoint':tag,'estimated_component_50pct_read_hit_usd':ti*(.5*inp+.5*cache)+to*out,'estimated_component_0pct_read_hit_usd':ti*inp+to*out,'estimated_component_90pct_read_hit_usd':ti*(.1*inp+.9*cache)+to*out,'excludes':'cache writes, tools, fallback, context/time tier overrides; illustrative only','fallback_assumption':'aggregate AA tokens priced wholly at primary model endpoint tariff; fallback split unknown' if model in fallback_models else ''})
 def write(path,items):
  with path.open('w',newline='',encoding='utf8') as f:w=csv.DictWriter(f,fieldnames=items[0].keys());w.writeheader();w.writerows(items)
 write(D/('aa_task_reference_'+suffix+'.csv'),rows);write(D/('openrouter_scenarios_'+suffix+'.csv'),scenario)
@@ -83,14 +87,14 @@ for i,(model,(_,_,pts)) in enumerate(curves.items()):
   if len(rs)>1:sv.append(f'<text x="{X+9}" y="{Y-7}" font-size="12" fill="{color}">{escape(r["effort"])}</text>')
  Y=188+i*52;desc=', '.join(r['effort']+':'+str(r['aa_score']) for r in rs) or 'No verified token volumes; not plotted'
  sc=next((r for r in scenario if r['model']==model),None)
- detail=(f"OR {sc['effort']}: ${sc['estimated_component_50pct_read_hit_usd']:.2f} / task (partial; 50% cache)" if sc else 'OR scenario unavailable: AA default fallback' if model.startswith(('Claude Fable','Claude Opus','Claude Sonnet')) else 'OR scenario: token quantities unavailable')
+ detail=(f"OR {sc['effort']}: ${Decimal(str(round(sc['estimated_component_50pct_read_hit_usd'],9))).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)} / task (partial; 50% cache){'*' if model in fallback_models else ''}" if sc else 'OR scenario unavailable: AA default fallback' if model.startswith(('Claude Fable','Claude Opus','Claude Sonnet')) else 'OR scenario: token quantities unavailable')
  sv += [marker(shapes[i],1251,Y-5,color,model,'legend',model),f'<text x="1266" y="{Y}" font-size="15" font-weight="bold">{escape(model)}</text>',f'<text x="1266" y="{Y+17}" class="tiny">{escape(desc)}</text>',f'<text x="1266" y="{Y+33}" class="tiny">{escape(detail)}</text>']
 sv += ['<text x="70" y="1240" font-size="19" font-weight="bold">Methodology and sources</text>',
 '<text x="70" y="1268" class="small">Y-axis: Artificial Analysis Intelligence Index v5.1. X-axis: AA weighted average reference-provider cost per benchmark task (USD, log scale).</text>',
 '<text x="70" y="1291" class="small">Curves join published effort observations. GLM dashed line spans the unavailable High score. Claude Fable, Opus and Sonnet scores use AA default fallback.</text>',
 '<text x="70" y="1314" class="small">OpenRouter legend: AA headline-effort mean input tokens × (50% input tariff + 50% cache-read tariff) + mean output tokens × output tariff.</text>',
 '<text x="70" y="1337" class="small">Selected provider base list rates, excluding promotions. 50% cache reads is assumed. Cache writes, tools, tiers and fallback are excluded from this partial estimate.</text>',
-'<text x="70" y="1360" class="small">Claude fallback scenarios are unavailable. Route, quantization and benchmark setup can differ. The companion CSV and endpoint snapshot record exact source URLs and rates.</text>',
+'<text x="70" y="1360" class="small">* Claude Fable, Opus and Sonnet: all observed tokens priced at the primary model tariff. AA fallback token split is unknown; estimates are conditional.</text>',
 '<a xlink:href="https://artificialanalysis.ai/methodology/intelligence-benchmarking"><text x="70" y="1388" class="small">Benchmark and costs: https://artificialanalysis.ai/methodology/intelligence-benchmarking — model data: https://artificialanalysis.ai/models</text></a>',
 '<a xlink:href="https://openrouter.ai/models"><text x="70" y="1411" class="small">Provider tariffs: https://openrouter.ai/models — endpoint API: https://openrouter.ai/api/v1/models/{provider}/{model}/endpoints</text></a>',
 '<a xlink:href="https://github.com/Eurobotics-Association/LLM-Analysis"><text x="70" y="1434" class="small">Data, method and repository: https://github.com/Eurobotics-Association/LLM-Analysis</text></a>',
