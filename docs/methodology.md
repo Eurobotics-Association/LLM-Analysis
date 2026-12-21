@@ -1,5 +1,15 @@
 # Eurobotics LLM comparison methodology
 
+## 21 December 2026 — v5.1 refresh
+
+The current diagram uses AA v5.1 score and weighted reference cost observations, with 43 points and eight measured effort curves. Previous v5.0.2 values remain historical. The OpenRouter scenario applies published average input and output token amounts for the named headline effort to a selected standard route at 50% assumed cache reads. This is a partial cost component. Both Mistral models have live 50% promotions; the legend uses the explicitly displayed regular Mistral ZDR list prices ($0.21/$0.60/$0.025 and $0.105/$0.30/$0.0125 per million input/output/cache-read respectively). The original promotion flag is retained in the audit. [Flash](https://openrouter.ai/mistralai/mistral-5-flash), [Nano](https://openrouter.ai/mistralai/mistral-5-nano). Helium and Carbon have available standard routes with discount 0. [Helium](https://openrouter.ai/google/gemini-helium), [Carbon](https://openrouter.ai/google/gemini-4-carbon). The raw endpoint snapshot records both audit times.
+
+AA v5.1 currently lacks comparable results for the older GPT-6.2 Astra and GPT-6.1 Sol. Their preceding curves are retained in the 12 December snapshot. DeepSeek 1017 and 1214 are distinct revisions and their available headline points are retained. The published AA data do not establish complete OpenRouter effort-level token volumes. [AA releases](https://artificialanalysis.ai/models/releases) and [AA provider data](https://artificialanalysis.ai/providers/google).
+
+Reproduce with `python3 analysis/dec21/refresh_v51.py`. The output is timestamped. Source observations, route capture and scenario CSV are in [analysis/dec21](../analysis/dec21). Routes are selected standard examples, with quantization, tiers and unavailable categories disclosed. Issues welcome.
+
+
+
 The current restored diagram plots AA's weighted reference-provider costs and effort curves, with separate illustrative OpenRouter scenarios in the legend. See [task-cost methodology](task-cost-scenario.md).
 
 
