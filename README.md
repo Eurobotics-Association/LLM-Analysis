@@ -2,11 +2,14 @@
 
 Artificial Analysis Intelligence Index v5.1 versus weighted average reference-provider task cost. Colors and shapes identify models, and curves connect observed effort levels.
 
-![AA v5.1 intelligence and reference task cost by effort](analysis/dec21/task_cost_refresh_eurobotics_261221_1741.svg)
+![AA v5.1 intelligence and reference task cost by effort](analysis/dec21/task_cost_refresh_eurobotics_261221_1803.svg)
 
-**21 December 2026 snapshot.** The horizontal axis uses AA reference-provider costs. The legend shows separate illustrative partial OpenRouter costs using 50% assumed cache reads, excluding cache writes, tools, tiers and fallback. The chart includes 43 observed points across 15 models and eight effort curves.
+**21 December 2026 snapshot.** The horizontal axis uses AA reference-provider costs. The legend shows separate illustrative partial OpenRouter costs using 50% assumed cache reads, excluding cache writes, tools, tiers and fallback. The chart includes 45 observed points across 15 models and ten effort curves.
 
-[Chart](analysis/dec21/task_cost_refresh_eurobotics_261221_1741.svg) · [Observations and routes](analysis/dec21/aa_task_reference_eurobotics_261221_1741.csv) · [OpenRouter scenarios](analysis/dec21/openrouter_scenarios_eurobotics_261221_1741.csv) · [Methodology](docs/task-cost-scenario.md) · [Issues](https://github.com/Eurobotics-Association/LLM-Analysis/issues)
+[Chart](analysis/dec21/task_cost_refresh_eurobotics_261221_1803.svg) · [Observations and routes](analysis/dec21/aa_task_reference_eurobotics_261221_1803.csv) · [OpenRouter scenarios](analysis/dec21/openrouter_scenarios_eurobotics_261221_1803.csv) · [Methodology](docs/task-cost-scenario.md) · [Issues](https://github.com/Eurobotics-Association/LLM-Analysis/issues)
+
+
+GLM-5.4 Low (index 27, AA reference $3.47/task) and DeepSeek V4.1 Flash 1214 High (index 36, AA reference $0.96/task) are included. The dashed GLM segment connects verified Low and Max observations across the unavailable High score. The OpenRouter legend remains based on the headline effort with verified token quantities. Sources: [GLM comparison](https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-glm-5-4), [DeepSeek comparison](https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-step-5).
 
 ## December update
 

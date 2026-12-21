@@ -17,6 +17,13 @@ effort_map.update({'Gemini Helium':['Minimal','Low','Medium','High','XHigh'],'Ge
 tokens.update({'Gemini Helium':(16.4e6,166000),'Gemini 4 Carbon':(12.8e6,134000)})
 model_pages.update({'Gemini Helium':'gemini-helium','Gemini 4 Carbon':'gemini-4-carbon'})
 providers.update({m:'https://artificialanalysis.ai/providers/google' for m in ['Gemini Helium','Gemini 4 Carbon']})
+# Additional v5.1 effort observations from AA comparison pages.
+curves['GLM-5.4']=('z-ai/glm-5.4','z-ai/fp8',[(27,3.47),(37,6.62)])
+effort_map['GLM-5.4']=['Low','Max']
+curves['DeepSeek V4.1 Flash 1214']=('deepseek/deepseek-v4.1-flash-1214','deepseek',[(36,.96),(38,.97)])
+effort_map['DeepSeek V4.1 Flash 1214']=['High','Max']
+providers['GLM-5.4']='https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-glm-5-4'
+providers['DeepSeek V4.1 Flash 1214']='https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-step-5'
 def endpoint(slug,tag):
  matches=[e for e in E['models'][slug]['data']['endpoints'] if e['tag']==tag]
  if len(matches)!=1: raise ValueError(f'Route missing or ambiguous: {slug} {tag}')
@@ -64,7 +71,7 @@ def marker(shape,X,Y,color,model,role,title=''):
  return element+f' fill="{color}" stroke="white" stroke-width="1.2" data-model="{escape(model,quote=True)}" data-shape="{shape}" data-role="{role}"><title>{escape(title)}</title></{close}>'
 for i,(model,(_,_,pts)) in enumerate(curves.items()):
  color=colors[i]; rs=[r for r in rows if r['model']==model];coords=[(x(r['aa_weighted_usd_per_task']),y(r['aa_score'])) for r in rs]
- if len(coords)>1:sv.append('<polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+' '.join(f'{a:.1f},{b:.1f}' for a,b in coords)+'"/>')
+ if len(coords)>1:sv.append('<polyline fill="none" stroke="'+color+'" stroke-width="2.5" '+('stroke-dasharray="6 4" ' if model=='GLM-5.4' else '')+'points="'+' '.join(f'{a:.1f},{b:.1f}' for a,b in coords)+'"/>')
  for r,(X,Y) in zip(rs,coords):
   title=f"{model} {r['effort']}: AA score {r['aa_score']}, AA ${r['aa_weighted_usd_per_task']}/weighted task"
   sv.append(marker(shapes[i],X,Y,color,model,'point',title))
@@ -73,5 +80,5 @@ for i,(model,(_,_,pts)) in enumerate(curves.items()):
  sc=next((r for r in scenario if r['model']==model),None)
  detail=(f"OR {sc['effort']}: ${sc['estimated_component_50pct_read_hit_usd']:.2f} / task (partial; 50% cache)" if sc else 'OR scenario: token quantities unavailable')
  sv += [marker(shapes[i],1251,Y-5,color,model,'legend',model),f'<text x="1266" y="{Y}" font-size="15" font-weight="bold">{escape(model)}</text>',f'<text x="1266" y="{Y+17}" class="tiny">{escape(desc)}</text>',f'<text x="1266" y="{Y+33}" class="tiny">{escape(detail)}</text>']
-sv += ['<text x="70" y="1110" class="small">Legend OR: illustrative input + output component for the stated effort with 50% assumed cache reads, not a measured hit rate.</text>','<text x="70" y="1133" class="small">Calculated using AA weighted-average tokens and one OpenRouter non-promotional route; excludes cache writes, tools, tiers and fallback.</text>','<text x="70" y="1156" class="small">Axis: AA reference cost. Legend: OpenRouter partial estimates; Mistral uses verified pre-promotion list prices.</text>','<text x="70" y="1179" class="small">Informational only; do not use for budgeting. Eurobotics.org provides no warranty; verify current prices and suitability.</text>',f'<text x="70" y="1202" class="small">Source: Artificial Analysis · Model pages and OpenRouter endpoint snapshot in companion data · Generated {stamp}.</text>','<a xlink:href="https://artificialanalysis.ai/methodology/intelligence-benchmarking"><text x="70" y="1228" class="small">Artificial Analysis methodology</text></a>','<a xlink:href="https://github.com/Eurobotics-Association/LLM-Analysis"><text x="70" y="1253" class="small">Eurobotics repository: github.com/Eurobotics-Association/LLM-Analysis</text></a>','<a xlink:href="https://eurobotics.org/"><text x="70" y="1278" class="small">Eurobotics.org</text></a>','</svg>']
+sv += ['<text x="70" y="1110" class="small">Legend OR: illustrative input + output component for the stated effort with 50% assumed cache reads, not a measured hit rate.</text>','<text x="70" y="1133" class="small">Calculated using AA weighted-average tokens and one OpenRouter non-promotional route; excludes cache writes, tools, tiers and fallback.</text>','<text x="70" y="1156" class="small">Axis: AA reference cost. GLM dashed line: High score unavailable. Mistral legend uses pre-promotion list prices.</text>','<text x="70" y="1179" class="small">Informational only; do not use for budgeting. Eurobotics.org provides no warranty; verify current prices and suitability.</text>',f'<text x="70" y="1202" class="small">Source: Artificial Analysis · Model pages and OpenRouter endpoint snapshot in companion data · Generated {stamp}.</text>','<a xlink:href="https://artificialanalysis.ai/methodology/intelligence-benchmarking"><text x="70" y="1228" class="small">Artificial Analysis methodology</text></a>','<a xlink:href="https://github.com/Eurobotics-Association/LLM-Analysis"><text x="70" y="1253" class="small">Eurobotics repository: github.com/Eurobotics-Association/LLM-Analysis</text></a>','<a xlink:href="https://eurobotics.org/"><text x="70" y="1278" class="small">Eurobotics.org</text></a>','</svg>']
 svg=D/('task_cost_refresh_'+suffix+'.svg');svg.write_text('\n'.join(sv));print(json.dumps({'chart':str(svg),'rows':len(rows),'models':len(curves),'scenarios':len(scenario),'suffix':suffix},indent=2))

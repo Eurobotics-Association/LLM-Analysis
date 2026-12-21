@@ -1,6 +1,6 @@
 ## 21 December 2026 — v5.1 refresh
 
-The current diagram uses AA v5.1 score and weighted reference cost observations, with 43 points and eight measured effort curves. Previous v5.0.2 values remain historical. The OpenRouter scenario applies published average input and output token amounts for the named headline effort to a selected standard route at 50% assumed cache reads. This is a partial cost component. Both Mistral models have live 50% promotions; the legend uses the explicitly displayed regular Mistral ZDR list prices ($0.21/$0.60/$0.025 and $0.105/$0.30/$0.0125 per million input/output/cache-read respectively). The original promotion flag is retained in the audit. [Flash](https://openrouter.ai/mistralai/mistral-5-flash), [Nano](https://openrouter.ai/mistralai/mistral-5-nano). Helium and Carbon have available standard routes with discount 0. [Helium](https://openrouter.ai/google/gemini-helium), [Carbon](https://openrouter.ai/google/gemini-4-carbon). The raw endpoint snapshot records both audit times.
+The current diagram uses AA v5.1 score and weighted reference cost observations, with 45 points and ten measured effort curves. Previous v5.0.2 values remain historical. The OpenRouter scenario applies published average input and output token amounts for the named headline effort to a selected standard route at 50% assumed cache reads. This is a partial cost component. Both Mistral models have live 50% promotions; the legend uses the explicitly displayed regular Mistral ZDR list prices ($0.21/$0.60/$0.025 and $0.105/$0.30/$0.0125 per million input/output/cache-read respectively). The original promotion flag is retained in the audit. [Flash](https://openrouter.ai/mistralai/mistral-5-flash), [Nano](https://openrouter.ai/mistralai/mistral-5-nano). Helium and Carbon have available standard routes with discount 0. [Helium](https://openrouter.ai/google/gemini-helium), [Carbon](https://openrouter.ai/google/gemini-4-carbon). The raw endpoint snapshot records both audit times.
 
 AA v5.1 currently lacks comparable results for the older GPT-6.2 Astra and GPT-6.1 Sol. Their preceding curves are retained in the 12 December snapshot. DeepSeek 1017 and 1214 are distinct revisions and their available headline points are retained. The published AA data do not establish complete OpenRouter effort-level token volumes. [AA releases](https://artificialanalysis.ai/models/releases) and [AA provider data](https://artificialanalysis.ai/providers/google).
 
@@ -13,6 +13,9 @@ The restored 12 December 13:34 UTC diagram has 38 AA effort observations and the
 # Task-cost scenario: Artificial Analysis × OpenRouter
 
 **Snapshot: 12 December 2026; rendered 13 December 2026 UTC.** This is an illustrative, partial cost per weighted average benchmark task, not a quote, invoice or full benchmark-run cost.
+
+
+GLM-5.4 Low (index 27, AA reference $3.47/task) and DeepSeek V4.1 Flash 1214 High (index 36, AA reference $0.96/task) are included. The dashed GLM segment connects verified Low and Max observations across the unavailable High score. The OpenRouter legend remains based on the headline effort with verified token quantities. Sources: [GLM comparison](https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-glm-5-4), [DeepSeek comparison](https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-step-5).
 
 ## Calculation
 
